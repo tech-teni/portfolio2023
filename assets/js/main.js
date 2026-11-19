@@ -1,6 +1,35 @@
 (function () {
   "use strict";
 
+  var CAREER_START = new Date(2020, 0, 1); // Jan 2020, Grapevine Innovate Ltd
+
+  var NUMBER_WORDS = [
+    "zero", "one", "two", "three", "four", "five", "six", "seven",
+    "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen"
+  ];
+
+  function yearsOfExperience() {
+    var now = new Date();
+    var years = now.getFullYear() - CAREER_START.getFullYear();
+    var anniversary = new Date(now.getFullYear(), CAREER_START.getMonth(), CAREER_START.getDate());
+    if (now < anniversary) years -= 1;
+    return years;
+  }
+
+  var years = yearsOfExperience();
+  var yearsWord = NUMBER_WORDS[years] || String(years);
+  var yearsWordCap = yearsWord.charAt(0).toUpperCase() + yearsWord.slice(1);
+
+  document.querySelectorAll("[data-years-numeral]").forEach(function (el) {
+    el.textContent = years + "+";
+  });
+  document.querySelectorAll("[data-years-word]").forEach(function (el) {
+    el.textContent = yearsWord + " years";
+  });
+  document.querySelectorAll("[data-years-word-cap]").forEach(function (el) {
+    el.textContent = yearsWordCap + " years";
+  });
+
   var menuLink = document.querySelector(".menu-link");
   var menu = document.getElementById("menu");
 
