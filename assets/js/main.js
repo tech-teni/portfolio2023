@@ -1,33 +1,23 @@
 (function () {
   "use strict";
 
-  var CAREER_START = new Date(2020, 0, 1); // Jan 2020, Grapevine Innovate Ltd
+  var startYear = 2020;
+  var startMonthIndex = 0; // January
+  var now = new Date();
+  // Count both the starting month and the current month.
+  var months = (now.getFullYear() - startYear) * 12 + now.getMonth() - startMonthIndex + 1;
+  var years = Math.max(0, Math.floor(months / 12));
+  var numberWords = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  var experience = (numberWords[years] || String(years)) + (years === 1 ? " year" : " years");
 
-  var NUMBER_WORDS = [
-    "zero", "one", "two", "three", "four", "five", "six", "seven",
-    "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen"
-  ];
-
-  function yearsOfExperience() {
-    var now = new Date();
-    var years = now.getFullYear() - CAREER_START.getFullYear();
-    var anniversary = new Date(now.getFullYear(), CAREER_START.getMonth(), CAREER_START.getDate());
-    if (now < anniversary) years -= 1;
-    return years;
-  }
-
-  var years = yearsOfExperience();
-  var yearsWord = NUMBER_WORDS[years] || String(years);
-  var yearsWordCap = yearsWord.charAt(0).toUpperCase() + yearsWord.slice(1);
-
-  document.querySelectorAll("[data-years-numeral]").forEach(function (el) {
-    el.textContent = years + "+";
+  document.querySelectorAll("[data-years-word]").forEach(function (element) {
+    element.textContent = experience;
   });
-  document.querySelectorAll("[data-years-word]").forEach(function (el) {
-    el.textContent = yearsWord + " years";
+  document.querySelectorAll("[data-years-word-cap]").forEach(function (element) {
+    element.textContent = experience.charAt(0).toUpperCase() + experience.slice(1);
   });
-  document.querySelectorAll("[data-years-word-cap]").forEach(function (el) {
-    el.textContent = yearsWordCap + " years";
+  document.querySelectorAll("[data-years-numeral]").forEach(function (element) {
+    element.textContent = years + "+";
   });
 
   var menuLink = document.querySelector(".menu-link");
